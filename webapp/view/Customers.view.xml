@@ -1,0 +1,49 @@
+<mvc:View
+    controllerName="com.fortify.demo.zui5fiori.controller.Customers"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="customersPage" title="Customers">
+        <content>
+            <Table id="customersTable"
+                items="{/Customers}"
+                growing="true"
+                growingThreshold="20"
+                class="sapUiResponsiveMargin"
+                width="auto"
+                sticky="ColumnHeaders,HeaderToolbar">
+                <headerToolbar>
+                    <OverflowToolbar id="customersToolbar" design="Transparent">
+                        <Title id="customersTitle" text="" level="H2"/>
+                        <ToolbarSpacer id="customersToolbarSpacer"/>
+                        <SearchField id="customersSearchField" width="50%" search=".onSearch" placeholder="Search customers..." />
+                        <Button id="addCustomerBtn" text="Add Customer" icon="sap-icon://add" type="Emphasized" press=".onAddCustomer" />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column id="custIdColumn" width="12em" demandPopin="false">
+                        <Text id="custIdHeader" text="Customer ID" />
+                    </Column>
+                    <Column id="custNameColumn" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline">
+                        <Text id="custNameHeader" text="Name" />
+                    </Column>
+                    <Column id="custEmailColumn" minScreenWidth="Tablet" demandPopin="true" hAlign="Begin">
+                        <Text id="custEmailHeader" text="Email" />
+                    </Column>
+                    <Column id="custCityColumn" minScreenWidth="Desktop" demandPopin="true" hAlign="Begin">
+                        <Text id="custCityHeader" text="City" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="customerItem" type="Navigation">
+                        <cells>
+                            <ObjectIdentifier id="custId" title="{id}" />
+                            <Text id="custName" text="{= ${first_name} + ' ' + ${last_name}}" />
+                            <Text id="custEmail" text="{email}" />
+                            <Text id="custCity" text="{city}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

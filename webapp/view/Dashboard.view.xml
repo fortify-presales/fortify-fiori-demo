@@ -1,0 +1,76 @@
+<mvc:View
+    controllerName="com.fortify.demo.zui5fiori.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="dashboardPage" title="Dashboard">
+        <content>
+            <VBox id="dashboardContainer" class="sapUiMediumMargin">
+                <HBox id="tileContainer" justifyContent="SpaceAround" class="sapUiMediumMarginTop">
+                    <GenericTile id="txnCountTile" class="sapUiTinyMarginBeginEnd" header="Total Orders" press="onNavToOrderSummary">
+                        <TileContent id="txnCountContent">
+                            <NumericContent id="txnCountNumeric" value="{dashboard>/transactionCount}" icon="sap-icon://credit-card" />
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile id="productCountTile" class="sapUiTinyMarginBeginEnd" header="Total Pets" press="onNavToPets">
+                        <TileContent id="productCountContent">
+                            <NumericContent id="productCountNumeric" value="{dashboard>/productCount}" icon="sap-icon://product" />
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile id="customerCountTile" class="sapUiTinyMarginBeginEnd" header="Total Customers" press="onNavToCustomers">
+                        <TileContent id="customerCountContent">
+                            <NumericContent id="customerCountNumeric" value="{dashboard>/customerCount}" icon="sap-icon://customer" />
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile id="totalAmountTile" class="sapUiTinyMarginBeginEnd" header="Pending Order Amount">
+                        <TileContent id="totalAmountContent">
+                            <NumericContent id="totalAmountNumeric" value="{dashboard>/totalAmount}" scale="USD" icon="sap-icon://money-bills" />
+                        </TileContent>
+                    </GenericTile>
+                </HBox>
+                
+                <Title id="pendingOrdersTitle" text="Pending Orders" level="H2" class="sapUiMediumMarginTop" />
+                <Table id="pendingOrdersTable"
+                    items="{dashboard>/pendingOrders}"
+                    class="sapUiResponsiveMargin"
+                    width="auto"
+                    sticky="ColumnHeaders">
+                    <columns>
+                        <Column id="dashboardOrderIdColumn" width="10em">
+                            <Text id="dashboardOrderIdHeader" text="Order ID" />
+                        </Column>
+                        <Column id="dashboardPetNameColumn" minScreenWidth="Tablet" demandPopin="true">
+                            <Text id="dashboardPetNameHeader" text="Pet" />
+                        </Column>
+                        <Column id="dashboardCustomerNameColumn" minScreenWidth="Desktop" demandPopin="true" popinDisplay="Inline">
+                            <Text id="dashboardCustomerNameHeader" text="Customer" />
+                        </Column>
+                        <Column id="dashboardOrderStatusColumn" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                            <Text id="dashboardOrderStatusHeader" text="Status" />
+                        </Column>
+                        <Column id="dashboardOrderDateColumn" minScreenWidth="Desktop" demandPopin="true">
+                            <Text id="dashboardOrderDateHeader" text="Order Date" />
+                        </Column>
+                        <Column id="dashboardOrderAmountColumn" minScreenWidth="Desktop" demandPopin="true">
+                            <Text id="dashboardOrderAmountHeader" text="Amount" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="dashboardOrderItem" type="Navigation">
+                            <cells>
+                                <ObjectIdentifier id="dashboardOrderId" title="{dashboard>order_id}" />
+                                <Text id="dashboardPetName" text="{dashboard>pet_name}" />
+                                <Text id="dashboardCustomerName" text="{dashboard>customer_name}" />
+                                <ObjectStatus id="dashboardOrderStatus" 
+                                    text="{dashboard>status}" 
+                                    state="{= ${dashboard>status} === 'PENDING' ? 'Warning' : ${dashboard>status} === 'PROCESSING' ? 'Information' : 'Success' }" />
+                                <Text id="dashboardOrderDate" text="{dashboard>order_date}" />
+                                <Text id="dashboardOrderAmount" text="{dashboard>total_amount}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

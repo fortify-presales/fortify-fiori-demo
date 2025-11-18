@@ -1,0 +1,40 @@
+<mvc:View
+    controllerName="com.fortify.demo.zui5fiori.controller.AddCustomer"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Page id="addCustomerPage" title="Add New Customer" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <VBox id="addCustomerContainer" class="sapUiMediumMargin">
+                <form:SimpleForm id="customerForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                    <form:content>
+                        <Label id="customerIdLabel" text="Customer ID" required="true" />
+                        <Input id="customerIdInput" placeholder="Enter customer ID" value="{addCustomer>/id}" />
+                        
+                        <Label id="customerFirstLabel" text="First Name" required="true" />
+                        <Input id="customerFirstInput" placeholder="Enter first name" value="{addCustomer>/first_name}" />
+                        
+                        <Label id="customerLastLabel" text="Last Name" required="false" />
+                        <Input id="customerLastInput" placeholder="Enter last name" value="{addCustomer>/last_name}" />
+                        
+                        <Label id="customerEmailLabel" text="Email" required="false" />
+                        <Input id="customerEmailInput" placeholder="Enter email" value="{addCustomer>/email}" />
+                    </form:content>
+                </form:SimpleForm>
+                
+                <HBox id="addCustomerButtonContainer" justifyContent="Center" class="sapUiMediumMarginTop">
+                    <Button id="saveBtn" text="Save Customer" type="Emphasized" press=".onSaveCustomer" class="sapUiTinyMarginEnd" />
+                    <Button id="cancelBtn" text="Cancel" press=".onCancel" />
+                </HBox>
+                
+                <MessageStrip id="addCustomerMessageStrip" 
+                    text="" 
+                    type="None" 
+                    showIcon="true" 
+                    visible="false"
+                    class="sapUiMediumMarginTop" />
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

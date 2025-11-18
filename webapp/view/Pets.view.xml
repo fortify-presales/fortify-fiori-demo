@@ -1,0 +1,61 @@
+<mvc:View
+    controllerName="com.fortify.demo.zui5fiori.controller.Pets"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="petsPage" title="Pets">
+        <content>
+            <Table id="petsTable"
+                items="{ path: '/Pets', parameters: { $select: 'id,name,status,sex,date_of_birth', $expand: '_Category($select=cat_id,name),_PhotoUrls($select=photourl)' } }"
+                growing="true"
+                growingThreshold="20"
+                class="sapUiResponsiveMargin"
+                width="auto"
+                sticky="ColumnHeaders,HeaderToolbar">
+                <headerToolbar>
+                    <OverflowToolbar id="petsToolbar" design="Transparent">
+                        <Title id="petsTitle" text="" level="H2"/>
+                        <ToolbarSpacer id="petsToolbarSpacer"/>
+                        <SearchField id="petSearchField" width="50%" search=".onSearch" placeholder="Search pets..." />
+                        <Button id="addPetBtn" text="Add Pet" icon="sap-icon://add" type="Emphasized" press=".onAddPet" />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column id="petIdColumn" width="12em" demandPopin="false">
+                        <Text id="petIdHeader" text="Pet ID" />
+                    </Column>
+                    <Column id="petNameColumn" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline">
+                        <Text id="petNameHeader" text="Name" />
+                    </Column>
+                    <Column id="petCategoryColumn" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline">
+                        <Text id="petCategoryHeader" text="Category" />
+                    </Column>
+                    <Column id="petsSexColumn" minScreenWidth="Tablet" demandPopin="true">
+                        <Text id="petsSexHeader" text="Sex" />
+                    </Column>
+                    <Column id="petsAgeColumn" minScreenWidth="Tablet" demandPopin="true" hAlign="End">
+                        <Text id="petsAgeHeader" text="Age" />
+                    </Column>
+                    <Column id="petStatusColumn" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                        <Text id="petStatusHeader" text="Status" />
+                    </Column>
+                    <Column id="petUrlColumn" minScreenWidth="Desktop" demandPopin="true">
+                        <Text id="petUrlHeader" text="Photo" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="petItem" type="Navigation">
+                        <cells>
+                            <ObjectIdentifier id="petId" title="{id}" text="{name}" />
+                            <Text id="petName" text="{name}" />
+                            <Text id="petCategory" text="{_Category/0/name}" />
+                            <Text id="petsSex" text="{ path: 'sex', formatter: '.formatSex' }" />
+                            <Text id="petsAge" text="{ path: 'date_of_birth', formatter: '.calculateAge' }" />
+                            <ObjectStatus id="petStatus" text="{status}" />
+                            <Link id="petPhotoLink" text="View Photo" href="{_PhotoUrls/0/photourl}" target="_blank" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

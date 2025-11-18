@@ -1,0 +1,87 @@
+<mvc:View controllerName="com.fortify.demo.zui5fiori.controller.OrderSummary"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+    <Page id="cardTxnSummaryPage" title="Orders" >
+        <content>
+                <Table id="cardTxnTable"
+                    items="{/Orders}"
+                    growing="true"
+                    growingThreshold="20"
+                    class="sapUiResponsiveMargin"
+                    width="auto"
+                    sticky="ColumnHeaders,HeaderToolbar,InfoToolbar">
+                    <headerToolbar>
+                        <OverflowToolbar id="tableToolbar" design="Transparent">
+                            <Title id="tableTitle" text="" level="H2"/>
+                            <ToolbarSpacer id="txnToolbarSpacer"/>
+                            <SearchField id="txnSearchField" width="50%" search=".onSearch" placeholder="Search orders..." />
+                            <Button id="sendQueryBtn" text="Send Query" icon="sap-icon://email" type="Emphasized" press=".onSendQuery" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <infoToolbar>
+                        <OverflowToolbar id="filterToolbar" design="Info">
+                            <Label id="filterLabel" text="Filters:" design="Bold"/>
+                            <ComboBox id="statusFilter" 
+                                placeholder="Filter by Status" 
+                                change=".onFilterChange"
+                                width="200px">
+                                <items>
+                                    <core:Item id="statusAll" key="" text="All Statuses" />
+                                    <core:Item id="statusApproved" key="APPROVED" text="Approved" />
+                                    <core:Item id="statusPending" key="PENDING" text="Pending" />
+                                    <core:Item id="statusRejected" key="REJECTED" text="Rejected" />
+                                </items>
+                            </ComboBox>
+                            <Button id="clearFiltersBtn" text="Clear Filters" press=".onClearFilters" type="Transparent" icon="sap-icon://clear-filter" />
+                        </OverflowToolbar>
+                    </infoToolbar>
+                    <columns>
+                        <Column id="orderIdColumn" width="10em" demandPopin="false">
+                            <Text id="orderIdHeader" text="Order ID" />
+                        </Column>
+                        <Column id="txnDateColumn" minScreenWidth="Tablet" demandPopin="true">
+                            <Text id="txnDateHeader" text="Date" />
+                        </Column>
+                        <Column id="petColumn" minScreenWidth="Desktop" demandPopin="true" popinDisplay="Inline">
+                            <Text id="petHeader" text="Pet" />
+                        </Column>
+                        <Column id="customerColumn" minScreenWidth="Desktop" demandPopin="true" popinDisplay="Inline">
+                            <Text id="customerHeader" text="Customer Name" />
+                        </Column>
+                        <Column id="amountColumn" minScreenWidth="Tablet" demandPopin="true" hAlign="End">
+                            <Text id="amountHeader" text="Amount" />
+                        </Column>
+                        <Column id="statusColumn" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                            <Text id="statusHeader" text="Status" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="cardTxnItem" type="Navigation" press=".onItemPress">
+                            <cells>
+                                <ObjectIdentifier id="orderId" title="{id}" />
+                                <Text id="txnDate" text="{path: 'order_date', formatter: '.formatOrderDate'}" />
+                                <VBox id="petBox">
+                                    <Text id="petName" text="{_Pet/name}" class="sapUiTinyMarginBottom" />
+                                    <Label id="petIdLabel" text="ID: {_Pet/id}" design="Bold" />
+                                </VBox>
+                                <Text id="customerName" text="{= ${_Customer/first_name} + ' ' + ${_Customer/last_name} }" />
+                                <ObjectNumber id="amount" number="{
+                                    path: 'total_amount',
+                                    type: 'sap.ui.model.type.Float',
+                                    formatOptions: {
+                                        minFractionDigits: 2,
+                                        maxFractionDigits: 2
+                                    }
+                                }" unit="{currency}" emphasized="true" />
+                                <ObjectStatus id="status" 
+                                    text="{status}" 
+                                    state="{= ${status} === 'APPROVED' ? 'Success' : ${status} === 'PENDING' ? 'Warning' : 'Error' }" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,126 @@
+<mvc:View controllerName="com.fortify.demo.zui5fiori.controller.OrderDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Page id="cardTxnDetailPage" 
+        title="Order Details" 
+        showNavButton="true" 
+        navButtonPress=".onNavBack"
+        class="sapUiResponsiveContentPadding">
+        <content>
+            <ObjectHeader id="cardTxnDetailHeader" 
+                title="{detail>/pet_id}" 
+                number="{
+                    path: 'detail>/total_amount',
+                    type: 'sap.ui.model.type.Float',
+                    formatOptions: {
+                        minFractionDigits: 2,
+                        maxFractionDigits: 2
+                    }
+                }" 
+                numberUnit="{detail>/currency}"
+                numberState="{= ${detail>/status} === 'APPROVED' ? 'Success' : ${detail>/status} === 'PENDING' ? 'Warning' : 'Error' }"
+                class="sapUiResponsiveMargin">
+                <attributes>
+                    <ObjectAttribute id="txnStatus" title="Status" text="{detail>/status}" />
+                    <ObjectAttribute id="txnDateAttr" title="Order Date" text="{path: 'detail>/order_date', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy'}}" />
+                </attributes>
+                <statuses>
+                    <ObjectStatus id="statusIndicator" 
+                        text="{detail>/status}" 
+                        state="{= ${detail>/status} === 'APPROVED' ? 'Success' : ${detail>/status} === 'PENDING' ? 'Warning' : 'Error' }" />
+                </statuses>
+            </ObjectHeader>
+            
+            <IconTabBar id="detailTabs" class="sapUiResponsiveContentPadding">
+                <items>
+                    <IconTabFilter id="generalTab" text="General" icon="sap-icon://hint">
+                        <f:SimpleForm id="generalForm"
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            adjustLabelSpan="false"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="1"
+                            singleContainerFullSize="false"
+                            class="sapUiResponsiveMargin">
+                            <f:content>
+                                <core:Title id="txnInfoTitle" text="Order Information" />
+                                <Label id="txnIdLabel" text="Order ID" />
+                                <Text id="cardTxnDetailTxnId" text="{detail>/id}" />
+                                
+                                <Label id="descriptionLabel" text="Notes" />
+                                <Text id="cardTxnDetailDescription" text="{detail>/notes}" />
+                                
+                                <Label id="amountLabel" text="Total Amount" />
+                                <ObjectNumber id="amountDisplay" 
+                                    number="{
+                                        path: 'detail>/total_amount',
+                                        type: 'sap.ui.model.type.Float',
+                                        formatOptions: {
+                                            minFractionDigits: 2,
+                                            maxFractionDigits: 2
+                                        }
+                                    }" 
+                                    unit="{detail>/currency}" 
+                                    emphasized="true" />
+                                
+                                <core:Title id="productInfoTitle" text="Product Information" />
+                                <Label id="detailProductIdLabel" text="Product ID" />
+                                <Text id="cardTxnDetailProductId" text="{detail>/pet_id}" />
+                                
+                                <Label id="productNameLabel" text="Product Name" />
+                                <Text id="productNameText" text="{detail>/pet_id}" />
+                            </f:content>
+                        </f:SimpleForm>
+                    </IconTabFilter>
+                    
+                    <IconTabFilter id="cardTab" text="Customer" icon="sap-icon://customer">
+                        <f:SimpleForm id="cardForm"
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            adjustLabelSpan="false"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="1"
+                            columnsL="1"
+                            columnsM="1"
+                            singleContainerFullSize="false"
+                            class="sapUiResponsiveMargin">
+                            <f:content>
+                                <core:Title id="cardInfoTitle" text="Customer Information" />
+                                <Label id="cardIdLabel" text="Customer ID" />
+                                <Text id="cardTxnDetailCardId" text="{detail>/customer_id}" />
+                                
+                                <Label id="cardholderLabel" text="Customer Name" />
+                                <Text id="cardTxnDetailCardholder" text="{detail>/customer_id}" />
+                            </f:content>
+                        </f:SimpleForm>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+        <footer>
+            <OverflowToolbar id="detailFooter">
+                <ToolbarSpacer id="footerSpacer"/>
+                <Button id="sendQueryBtn" text="Send Query" press=".onSendQuery" type="Default" icon="sap-icon://email" />
+                <Button id="cardTxnDetailBackButton" text="Back to List" press=".onNavBack" type="Emphasized" icon="sap-icon://nav-back" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
